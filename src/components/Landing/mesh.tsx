@@ -18,7 +18,7 @@ import {
 
 extend({ MeshBasicNodeMaterial });
 
-// Preload the 3D texture while the 2D images are cycling
+// Preloading Mesh 
 useTexture.preload('/images/a.png');
 
 declare module '@react-three/fiber' {
@@ -118,7 +118,6 @@ export default function MeshComponent({ startAnimation }: { startAnimation: bool
         const targetScale = getTargetScale(size.width);
         const tl = gsap.timeline();
 
-        // Flips and scales up immediately from size 1 with no initial shrink
         tl.to(
             uBend,
             {

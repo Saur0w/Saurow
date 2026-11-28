@@ -413,7 +413,17 @@
       .dot {
         font-size: 0.5em;
         vertical-align: middle;
-        line-height: 0;
+        line-height: 1;
+      }
+
+      :global(.heading-line-mask) {
+        padding-block: 0.06em;
+        margin-block: -0.06em;
+      }
+
+      .headingChar {
+        display: inline-block;
+        will-change: transform;
       }
     }
 

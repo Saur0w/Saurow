@@ -5,13 +5,14 @@ import Image from 'next/image';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import { useRef, useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Magnetic from '@/ui/Magnetic';
 
 if (typeof window !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger, useGSAP);
+    gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 }
 
 const Scene = dynamic(() => import('./scene'), { ssr: false });
@@ -36,7 +37,7 @@ const images: ImageProps[] = [
 ];
 
 const ROUNDS = 2;
-const STEP_DURATION = 0.1; // 0.1s per image * 11 images * 2 rounds = 2.2s
+const STEP_DURATION = 0.1; 
 
 export default function Landing() {
     const landingRef = useRef<HTMLElement>(null);
@@ -44,6 +45,7 @@ export default function Landing() {
     const sceneRef = useRef<HTMLDivElement>(null);
     const lineRef = useRef<HTMLDivElement>(null);
     const paraRef = useRef<HTMLDivElement>(null);
+    const headingTextRef = useRef<HTMLHeadingElement>(null);
     const footerRef = useRef<HTMLDivElement>(null);
     const headerRef = useRef<HTMLElement>(null);
 
@@ -77,17 +79,37 @@ export default function Landing() {
         };
     }, [isMenuOpen]);
 
-    // 1. Preloader Timeline (2 rounds of image switching + line expansion) & Scroll Parallax
     useGSAP(() => {
+        if (paraRef.current) {
+            gsap.set(paraRef.current, { x: 300 });
+        }
+
+        // Masked reveal
+        if (headingTextRef.current) {
+            SplitText.create(headingTextRef.current, {
+                type: 'lines,chars',
+                mask: 'lines',
+                linesClass: 'heading-line',
+                charsClass: styles.headingChar,
+                autoSplit: true,
+                onSplit: (self) => {
+                    return gsap.from(self.chars, {
+                        yPercent: (_i: number, target: Element) =>
+                            target.closest(`.${styles.dot}`) ? 220 : 120,
+                        duration: 1.0,
+                        stagger: 0.045,
+                        ease: 'power4.out',
+                    });
+                },
+            });
+            gsap.set(headingTextRef.current, { opacity: 1 });
+        }
+
         const imgs = containerRef.current?.querySelectorAll('img');
         if (!imgs || imgs.length === 0) return;
 
-        // Keep heading offset initially so it slides in cleanly when preloader ends
-        gsap.set(paraRef.current, { x: 300 });
-
         const totalCycleDuration = ROUNDS * imgs.length * STEP_DURATION;
 
-        // Expand center line while the 2 rounds of images cycle
         gsap.to(lineRef.current, {
             width: '75vw',
             duration: totalCycleDuration + 0.4,
@@ -102,13 +124,11 @@ export default function Landing() {
         });
 
         for (let round = 0; round < ROUNDS; round++) {
-            // Reset all images to opacity: 1 at the exact start of Round 2
             if (round > 0) {
                 tl.set(imgs, { opacity: 1 }, round * imgs.length * STEP_DURATION);
             }
 
             imgs.forEach((img, i) => {
-                // Keep the final image of Round 1 visible until Round 2 resets the stack
                 const isLastOfPreviousRound = round < ROUNDS - 1 && i === imgs.length - 1;
                 if (!isLastOfPreviousRound) {
                     const stepTime = (round * imgs.length + (i + 1)) * STEP_DURATION;
@@ -117,10 +137,8 @@ export default function Landing() {
             });
         }
 
-        // Reveal the 3D scene the instant the final image of Round 2 hides
         tl.set(sceneRef.current, { opacity: 1 });
 
-        // Parallax effects on landing page scrolling
         if (landingRef.current) {
             const isMobile = window.innerWidth <= 768;
 
@@ -179,18 +197,15 @@ export default function Landing() {
         }
     }, []);
 
-    // 2. Post-Preloader Reveal: Fires the moment the 2 rounds of images finish
     useGSAP(() => {
         if (!isPreloaderDone) return;
 
-        // Collapse the horizontal line
         gsap.to(lineRef.current, {
             width: 0,
             duration: 1.2,
             ease: 'expo.inOut',
         });
 
-        // Slide in the heading
         gsap.to(paraRef.current, {
             x: 0,
             duration: 1.5,
@@ -311,7 +326,6 @@ export default function Landing() {
                 </div>
             </header>
 
-            {/* Mobile Drawer Overlay */}
             <div
                 className={`${styles.mobileDrawer} ${isMenuOpen ? styles.drawerOpen : ''}`}
                 aria-hidden={!isMenuOpen}
@@ -399,7 +413,7 @@ export default function Landing() {
             <div className={styles.line} ref={lineRef} />
 
             <div className={styles.heading} ref={paraRef}>
-                <h1>
+                <h1 ref={headingTextRef} style={{ opacity: 0 }}>
                     ST<span className={styles.dot}>●</span>03<br />/08
                 </h1>
             </div>
