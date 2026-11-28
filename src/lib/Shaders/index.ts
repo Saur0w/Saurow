@@ -47,7 +47,6 @@ const newZ = distY.mul(sin(uBend)).add(distZ.mul(cos(uBend)));
 
 export const flipVertexNode = vec3(positionLocal.x, newY, newZ);
 
-// Fragment shader texture node with object-fit cover and automatic backface UV flip
 export const createTextureNode = (map: THREE.Texture) => {
     const centeredUv = uv().sub(vec2(0.5, 0.5));
     const coverUv = centeredUv.mul(uCoverScale).add(vec2(0.5, 0.5));

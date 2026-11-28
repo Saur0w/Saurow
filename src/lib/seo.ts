@@ -47,7 +47,6 @@ interface PageMetadataOptions {
     keywords?: string[];
 }
 
-/** Build consistent per-route Metadata with canonical URL, OpenGraph, and Twitter tags. */
 export function createPageMetadata({
     title,
     description,
@@ -114,7 +113,7 @@ export function getPersonSchema() {
             "Three.js",
             "React Three Fiber",
             "WebGL",
-            "GLSL",
+            "TSL",
             "UI/UX Design",
             "Frontend Development",
             "Web Animations",
