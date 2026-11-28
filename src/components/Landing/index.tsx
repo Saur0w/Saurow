@@ -392,12 +392,12 @@ export default function Landing() {
             </div>
 
             {!isPreloaderDone && (
-                <div className={styles.imageContainer} ref={containerRef}>
+                <div className={styles.imageContainer} ref={containerRef} aria-hidden="true">
                     {images.map((image, index) => (
                         <Image
                             key={image.src}
                             src={image.src}
-                            alt={image.alt}
+                            alt=""
                             fill
                             priority
                             sizes="200px"

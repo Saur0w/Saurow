@@ -160,7 +160,7 @@ export default function Home() {
     };
 
     return (
-        <main onMouseMove={(e: React.MouseEvent) => { moveItems(e.clientX, e.clientY) }} className={styles.projects}>
+        <section onMouseMove={(e: React.MouseEvent) => { moveItems(e.clientX, e.clientY) }} className={styles.projects}>
             <div className={styles.body}>
                 {
                     projects.map((project: ProjectType, index: number) => {
@@ -193,7 +193,7 @@ export default function Home() {
                                             src={`/images/${src}`}
                                             width={300}
                                             height={0}
-                                            alt="image"
+                                            alt={project.title}
                                         />
                                     </div>
                                 )
@@ -224,6 +224,6 @@ export default function Home() {
                     )}
                 </div>
             </>
-        </main>
+        </section>
     )
 }

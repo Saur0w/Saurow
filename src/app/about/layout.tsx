@@ -1,132 +1,35 @@
-import { Metadata } from 'next'
+import type { Metadata } from "next";
+import { SITE_URL, createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: 'About - Saurow',
-    description: 'Learn about Saurow, a 22-year-old front-end developer from India specializing in Next.js, GSAP animations, and modern web experiences. Passionate about crafting pixel-perfect interfaces and smooth micro-interactions.',
-    keywords: [
-        'Saurow',
-        'Front-end Developer',
-        'Web Developer',
-        'Next.js Developer',
-        'GSAP Animations',
-        'React Developer',
-        'UI/UX Designer',
-        'JavaScript Developer',
-        'TypeScript',
-        'India',
-        'Portfolio',
-        'Web Designer',
-        'Frontend Engineer',
-        'Modern Web Development',
-        'Responsive Design',
-        'Web Animations'
-    ],
-
-    category: 'technology',
-    classification: 'Portfolio Website',
-    referrer: 'origin-when-cross-origin',
-    colorScheme: 'dark light',
-    themeColor: [
-        { media: '(prefers-color-scheme: light)', color: '#f7f7f7' },
-        { media: '(prefers-color-scheme: dark)', color: '#151515' }
-    ],
-    viewport: {
-        width: 'device-width',
-        initialScale: 1,
-        maximumScale: 1,
-        userScalable: false,
-    },
-    icons: {
-        icon: [
-            { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-            { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-        ],
-        apple: [
-            { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-        ],
-        other: [
-            {
-                rel: 'mask-icon',
-                url: '/safari-pinned-tab.svg',
-                color: '#151515'
-            }
-        ]
-    },
-    manifest: '/manifest.json',
-    other: {
-        'application-name': 'Saurow Portfolio',
-        'apple-mobile-web-app-title': 'Saurow',
-        'apple-mobile-web-app-capable': 'yes',
-        'apple-mobile-web-app-status-bar-style': 'black-translucent',
-        'format-detection': 'telephone=no',
-        'mobile-web-app-capable': 'yes',
-        'msapplication-TileColor': '#151515',
-        'msapplication-tap-highlight': 'no',
-        'theme-color': '#151515',
-        'color-scheme': 'dark light'
-    }
-}
+export const metadata: Metadata = createPageMetadata({
+    title: "About",
+    description:
+        "Learn about Saurabh Thapliyal (Saurow), a 23-year-old creative frontend developer from India specializing in Next.js, TypeScript, GSAP animations, and WebGL experiences.",
+    path: "/about",
+    type: "profile",
+});
 
 export default function AboutLayout({
-                                        children,
-                                    }: {
-    children: React.ReactNode
+    children,
+}: {
+    children: React.ReactNode;
 }) {
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        url: `${SITE_URL}/about`,
+        mainEntity: {
+            "@id": `${SITE_URL}/#person`,
+        },
+    };
+
     return (
         <>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'Person',
-                        '@id': 'https://saurow.dev/about#person',
-                        name: 'Saurow',
-                        alternateName: '@Saurow',
-                        description: 'Front-end developer from India specializing in Next.js, GSAP animations, and modern web experiences',
-                        url: 'https://saurow.dev',
-                        image: 'https://saurow.dev/og/about-og.jpg',
-                        sameAs: [
-                            'https://github.com/saurow',
-                            'https://linkedin.com/in/saur0w',
-                            'https://twitter.com/saur0w'
-                        ],
-                        jobTitle: 'Front-End Developer',
-                        worksFor: {
-                            '@type': 'Organization',
-                            name: 'Freelance'
-                        },
-                        address: {
-                            '@type': 'PostalAddress',
-                            addressCountry: 'IN',
-                            addressRegion: 'Uttarakhand'
-                        },
-                        knowsAbout: [
-                            'JavaScript',
-                            'TypeScript',
-                            'React',
-                            'Next.js',
-                            'GSAP',
-                            'Web Development',
-                            'Frontend Development',
-                            'UI/UX Design',
-                            'Web Animations',
-                            'Responsive Design'
-                        ],
-                        alumniOf: {
-                            '@type': 'EducationalOrganization',
-                            name: 'BTech Computer Science'
-                        },
-                        birthPlace: {
-                            '@type': 'Place',
-                            name: 'India'
-                        },
-                        nationality: 'Indian',
-                        gender: 'Male'
-                    })
-                }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
             {children}
         </>
-    )
+    );
 }

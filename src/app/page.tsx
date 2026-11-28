@@ -1,21 +1,12 @@
-"use client";
+import type { Metadata } from "next";
+import HomeClient from "./HomeClient";
+import { DEFAULT_DESCRIPTION, createPageMetadata } from "@/lib/seo";
 
-import styles from "./page.module.css";
-import Landing from '@/components/Landing/index';
-import Show from '@/components/Projects/index';
-import { ReactLenis } from "lenis/react";
-import Des from '@/components/Des/index';
-import Services from "@/components/Services";
+export const metadata: Metadata = createPageMetadata({
+    description: DEFAULT_DESCRIPTION,
+    path: "/",
+});
 
 export default function Home() {
-  return (
-      <ReactLenis root>
-          <div className={styles.page}>
-              <Landing />
-              <Des />
-              <Show />
-              <Services />
-          </div>
-      </ReactLenis>
-  );
+    return <HomeClient />;
 }
