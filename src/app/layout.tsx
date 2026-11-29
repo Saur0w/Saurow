@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header/index";
 import Footer from "@/components/Footer";
@@ -16,9 +16,10 @@ import {
     getWebsiteSchema,
 } from "@/lib/seo";
 
-const roboto = Roboto({
-    weight: ["400", "700"],
-    subsets: ["latin"],
+const roboto = localFont({
+    src: "./fonts/roboto-latin.woff2",
+    weight: "100 900",
+    style: "normal",
     variable: "--font-roboto",
     display: "swap",
 });
